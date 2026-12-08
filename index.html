@@ -55201,14 +55201,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 myPlayer.insideBuilding = null,
                 myPlayer.atDock = !1,
                 myPlayer.finishedRace = !1,
-                !isTeacherMode && !_teacherCmdSeen && gamePhase === "waiting") {
+                !isTeacherMode && !_teacherCmdSeen && !window._standaloneMode && gamePhase === "waiting") {
                     const a = loadSavedProgress(n);
                     a && a.phase && a.phase !== "waiting" && (gamePhase = a.phase,
                     a.phase === "explore" && typeof a.remaining == "number" ? (remainingSeconds = Math.max(0, Math.round(a.remaining - Math.max(0, (Date.now() - (a.ts || Date.now())) / 1e3))),
                     remainingSeconds <= 0 && (gamePhase = "walk_to_dock")) : a.phase !== "explore" && (remainingSeconds = 0),
                     updateTimerDisplayUI())
                 }
-                const o = restoreMyProgress(n);
+                const o = window._standaloneMode ? false : restoreMyProgress(n);
                 document.getElementById("student-login-screen").classList.add("hidden"),
                 document.getElementById("teacher-clean-toggle-wrap").classList.add("hidden"),
                 document.getElementById("hud-top-bar").classList.remove("teacher-monitor-offset"),
@@ -55574,9 +55574,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
                 refreshOnlinePlayersUI()
             }
             function handleIncomingTeacherCommand(e) {
-                if (!isTeacherMode) {
+                if (!isTeacherMode && !window._standaloneMode) {
                     if (_teacherCmdSeen = !0,
-                    !window._standaloneMode && typeof e.remainingSeconds == "number") {
+                    typeof e.remainingSeconds == "number") {
                         let t = e.remainingSeconds;
                         if (e.phase === "explore" && typeof e.sentAt == "number") {
                             const n = (Date.now() - e.sentAt) / 1e3;
